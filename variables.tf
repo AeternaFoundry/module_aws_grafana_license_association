@@ -7,6 +7,9 @@ Required:
 Optional:
     - grafana_token
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -14,6 +17,10 @@ EOT
     workspace_id  = string
     grafana_token = optional(string)
     region        = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
